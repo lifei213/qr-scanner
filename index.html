@@ -3,8 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>智能驾驶小车 - 二维码识别</title>
-    <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+    <title>智能驾驶小车 - 实验室介绍</title>
     <style>
         * {
             margin: 0;
@@ -14,7 +13,7 @@
 
         body {
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Microsoft YaHei", sans-serif;
-            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
             min-height: 100vh;
             display: flex;
             align-items: center;
@@ -24,180 +23,209 @@
 
         .container {
             width: 100%;
-            max-width: 800px;
+            max-width: 720px;
         }
 
         .card {
             background: rgba(255, 255, 255, 0.95);
-            border-radius: 20px;
-            padding: 40px;
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            border-radius: 24px;
+            padding: 48px 40px;
+            box-shadow: 0 25px 80px rgba(0, 0, 0, 0.4);
             backdrop-filter: blur(10px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #667eea, #764ba2, #f093fb);
+        }
+
+        .icon-row {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .icon-row span {
+            font-size: 36px;
+            background: rgba(102, 126, 234, 0.1);
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 16px;
         }
 
         .header {
             text-align: center;
-            margin-bottom: 30px;
+            margin-bottom: 32px;
         }
 
         .header h1 {
-            font-size: 28px;
+            font-size: 30px;
+            font-weight: 700;
             color: #1a1a2e;
-            margin-bottom: 8px;
+            margin-bottom: 6px;
+            letter-spacing: 1px;
         }
 
-        .header p {
-            color: #666;
-            font-size: 15px;
-        }
-
-        .header .subtitle {
+        .header .tag {
             display: inline-block;
             background: linear-gradient(135deg, #667eea, #764ba2);
             color: #fff;
-            padding: 4px 16px;
+            padding: 5px 18px;
             border-radius: 20px;
             font-size: 13px;
-            margin-top: 8px;
+            font-weight: 500;
+            letter-spacing: 1px;
         }
 
-        .scanner-section {
-            margin-bottom: 30px;
-        }
-
-        #qr-reader {
-            width: 100%;
-            border-radius: 12px;
-            overflow: hidden;
-        }
-
-        #qr-reader video {
-            border-radius: 12px;
-        }
-
-        #qr-reader__scan_region {
-            min-height: auto !important;
-        }
-
-        #qr-reader__dashboard_section_csr span {
-            margin: 8px 0;
-        }
-
-        #qr-reader button {
-            background: #667eea;
-            color: white;
-            border: none;
-            padding: 8px 20px;
-            border-radius: 8px;
-            cursor: pointer;
+        .header .sub {
+            color: #888;
             font-size: 14px;
-            transition: background 0.3s;
+            margin-top: 10px;
         }
 
-        #qr-reader button:hover {
-            background: #5a6fd6;
+        .divider {
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            margin: 0 auto 28px auto;
+            border-radius: 2px;
         }
 
-        .scan-hint {
-            text-align: center;
-            color: #999;
-            font-size: 14px;
-            margin-top: 12px;
-        }
-
-        .scan-hint .icon {
-            display: inline-block;
-            animation: pulse 2s infinite;
-        }
-
-        @keyframes pulse {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0.4; }
-        }
-
-        .result-section {
-            opacity: 0;
-            transform: translateY(20px);
-            transition: all 0.6s ease;
-            pointer-events: none;
-        }
-
-        .result-section.show {
-            opacity: 1;
-            transform: translateY(0);
-            pointer-events: auto;
-        }
-
-        .result-card {
-            background: linear-gradient(135deg, #667eea, #764ba2);
+        .content-box {
+            background: linear-gradient(135deg, #f8f9ff, #f0f0ff);
             border-radius: 16px;
-            padding: 30px;
-            color: #fff;
-        }
-
-        .result-card .badge {
-            display: inline-block;
-            background: rgba(255, 255, 255, 0.2);
-            padding: 4px 14px;
-            border-radius: 12px;
-            font-size: 12px;
-            margin-bottom: 16px;
-        }
-
-        .result-card .content {
-            font-size: 16px;
-            line-height: 1.8;
-            letter-spacing: 0.5px;
-        }
-
-        .result-card .content::before {
-            content: '"';
-            font-size: 40px;
-            opacity: 0.4;
-            position: absolute;
-            top: -10px;
-            left: -5px;
-        }
-
-        .result-card .content-wrapper {
+            padding: 32px;
             position: relative;
-            padding-left: 20px;
+            border: 1px solid rgba(102, 126, 234, 0.15);
         }
 
-        .status-dot {
-            display: inline-block;
-            width: 10px;
-            height: 10px;
-            border-radius: 50%;
-            background: #4ade80;
-            margin-right: 6px;
-            animation: blink 1.5s infinite;
+        .content-box .quote-mark {
+            font-size: 48px;
+            line-height: 1;
+            color: rgba(102, 126, 234, 0.2);
+            font-family: Georgia, serif;
+            position: absolute;
+            top: 12px;
+            left: 18px;
         }
 
-        @keyframes blink {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0.3; }
+        .content-box p {
+            font-size: 17px;
+            line-height: 2;
+            color: #2d2d3d;
+            letter-spacing: 0.5px;
+            text-indent: 2em;
+            position: relative;
+            z-index: 1;
         }
 
-        .status-text {
-            display: flex;
+        .features {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-top: 28px;
+        }
+
+        .feature-item {
+            background: #fff;
+            border-radius: 12px;
+            padding: 16px 12px;
+            text-align: center;
+            border: 1px solid #eee;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .feature-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.12);
+        }
+
+        .feature-item .emoji {
+            font-size: 26px;
+            display: block;
+            margin-bottom: 6px;
+        }
+
+        .feature-item .label {
+            font-size: 13px;
+            color: #555;
+            font-weight: 500;
+        }
+
+        .footer {
+            margin-top: 28px;
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+
+        .footer .lab {
+            font-size: 13px;
+            color: #999;
+        }
+
+        .footer .lab strong {
+            color: #667eea;
+            font-weight: 600;
+        }
+
+        .scan-badge {
+            display: inline-flex;
             align-items: center;
-            justify-content: center;
-            gap: 4px;
+            gap: 6px;
+            background: rgba(102, 126, 234, 0.08);
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 12px;
+            color: #667eea;
+            margin-bottom: 20px;
+        }
+
+        .scan-badge .dot {
+            width: 6px;
+            height: 6px;
+            background: #4ade80;
+            border-radius: 50%;
+            display: inline-block;
         }
 
         @media (max-width: 600px) {
             .card {
-                padding: 20px;
+                padding: 30px 20px;
             }
             .header h1 {
+                font-size: 24px;
+            }
+            .content-box {
+                padding: 24px 18px;
+            }
+            .content-box p {
+                font-size: 15px;
+                line-height: 1.9;
+            }
+            .features {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 8px;
+            }
+            .feature-item {
+                padding: 12px 8px;
+            }
+            .feature-item .emoji {
                 font-size: 22px;
             }
-            .result-card {
-                padding: 20px;
-            }
-            .result-card .content {
-                font-size: 14px;
+            .feature-item .label {
+                font-size: 12px;
             }
         }
     </style>
@@ -205,58 +233,51 @@
 <body>
     <div class="container">
         <div class="card">
+            <div class="icon-row">
+                <span>🚗</span>
+                <span>🔍</span>
+                <span>🤖</span>
+            </div>
+
             <div class="header">
                 <h1>智能驾驶小车</h1>
-                <p>二维码识别系统</p>
-                <span class="subtitle">实验室成果展示</span>
+                <span class="tag">实验室成果展示</span>
+                <div class="sub">智能交通技术研究平台</div>
             </div>
 
-            <div class="scanner-section">
-                <div id="qr-reader"></div>
-                <div class="scan-hint" id="scanHint">
-                    <span class="icon">📷</span> 将二维码对准摄像头即可识别
+            <div class="divider"></div>
+
+            <div style="text-align: center;">
+                <span class="scan-badge">
+                    <span class="dot"></span>
+                    扫码识别 · 实验室介绍
+                </span>
+            </div>
+
+            <div class="content-box">
+                <span class="quote-mark">"</span>
+                <p>本实验室智能驾驶小车，融合传感检测、自动控制、机器视觉与嵌入式开发技术，搭载雷达、摄像头等感知模块，可实现自主循迹、障碍物规避、路径规划等功能。小车聚焦智能交通技术研究，用于算法调试、工程实训与学科竞赛，助力探索自动驾驶核心技术，锤炼软硬件研发与系统集成能力。</p>
+            </div>
+
+            <div class="features">
+                <div class="feature-item">
+                    <span class="emoji">🛣️</span>
+                    <span class="label">自主循迹</span>
+                </div>
+                <div class="feature-item">
+                    <span class="emoji">🚧</span>
+                    <span class="label">障碍规避</span>
+                </div>
+                <div class="feature-item">
+                    <span class="emoji">🗺️</span>
+                    <span class="label">路径规划</span>
                 </div>
             </div>
 
-            <div class="result-section" id="resultSection">
-                <div class="result-card">
-                    <div class="badge">
-                        <span class="status-dot"></span>
-                        二维码已识别
-                    </div>
-                    <div class="content-wrapper">
-                        <div class="content" id="resultContent"></div>
-                    </div>
-                </div>
+            <div class="footer">
+                <div class="lab"><strong>智能驾驶实验室</strong> · 致力于自动驾驶核心技术探索</div>
             </div>
         </div>
     </div>
-
-    <script>
-        const content = `本实验室智能驾驶小车，融合传感检测、自动控制、机器视觉与嵌入式开发技术，搭载雷达、摄像头等感知模块，可实现自主循迹、障碍物规避、路径规划等功能。小车聚焦智能交通技术研究，用于算法调试、工程实训与学科竞赛，助力探索自动驾驶核心技术，锤炼软硬件研发与系统集成能力。`;
-
-        const resultSection = document.getElementById('resultSection');
-        const resultContent = document.getElementById('resultContent');
-        const scanHint = document.getElementById('scanHint');
-
-        function onScanSuccess(decodedText, decodedResult) {
-            resultContent.textContent = content;
-            resultSection.classList.add('show');
-            scanHint.innerHTML = '<span class="status-text"><span class="status-dot"></span> 识别成功！内容已展示</span>';
-        }
-
-        let html5QrcodeScanner = new Html5QrcodeScanner(
-            "qr-reader",
-            {
-                fps: 10,
-                qrbox: { width: 250, height: 250 },
-                aspectRatio: 1.0,
-                showTorchButtonIfSupported: true,
-                showZoomSliderIfSupported: true,
-            }
-        );
-
-        html5QrcodeScanner.render(onScanSuccess);
-    </script>
 </body>
 </html>
